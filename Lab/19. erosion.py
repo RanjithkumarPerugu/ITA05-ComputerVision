@@ -1,0 +1,19 @@
+import cv2
+import numpy as np
+
+img = cv2.imread("photo.jpg")
+
+if img is None:
+    print("Image not found")
+else:
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    kernel = np.ones((5, 5), np.uint8)
+
+    erosion = cv2.erode(gray, kernel, iterations=1)
+
+    cv2.imshow("Original Image", gray)
+    cv2.imshow("Erosion Image", erosion)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
